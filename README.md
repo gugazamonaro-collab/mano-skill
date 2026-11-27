@@ -1,125 +1,144 @@
 <div align="center">
 
-# 🤙 /bro
+# 🤙 /mano
 
-**When the answer made you go "bro what" — type `/bro` and get it in plain language.**
+**A resposta veio em grego? Digita `/mano` e recebe a mesma coisa em português de gente.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-blue)](https://agentskills.io)
-[![Works with](https://img.shields.io/badge/works%20with-Hermes%20%C2%B7%20Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Codex%20%C2%B7%20opencode-blueviolet)](#compatibility)
+[![Fork de](https://img.shields.io/badge/fork%20de-luchasarie%2Fbro--skill-lightgrey)](https://github.com/luchasarie/bro-skill)
 
 </div>
 
 ---
 
-## What is this?
+## O que é
 
-`/bro` is a tiny [Agent Skills](https://agentskills.io)-format skill with one job: when the assistant's last reply was too dense, too jargon-heavy, or too formal, you type `/bro` and it re-explains **its own previous message** like a smart friend over a beer.
+`/mano` é a versão brasileira do [`/bro`](https://github.com/luchasarie/bro-skill), de luchasarie. É uma skill no formato [Agent Skills](https://agentskills.io) com um trabalho só: quando a última resposta do assistente veio densa, técnica ou formal demais, você digita `/mano` e ele reexplica **a própria resposta anterior** como se fosse papo de boteco com um amigo esperto.
 
-Got something dense from somewhere else? Type `/bro` followed by the text (an error message, an email, a paragraph of legalese) and it re-explains **that** instead.
+Recebeu um texto difícil de outro lugar? Digite `/mano` e cole o texto depois (uma mensagem de erro, um e-mail, uma cláusula de contrato) que ele reexplica **aquilo**.
 
-No new information. No new answers. Just the same thing, said in a way that's impossible to misunderstand.
+Nada de informação nova. Nada de resposta nova. A mesma coisa, dita de um jeito impossível de entender errado.
 
-It's one markdown file. The whole skill is [`SKILL.md`](SKILL.md).
+É um arquivo markdown só. A skill inteira é o [`SKILL.md`](SKILL.md).
 
-## Compatibility
+## O que muda em relação ao /bro
 
-Works with any agent that reads the Agent Skills format — and ships thin slash-command wrappers where a skill alone doesn't give you a typed `/bro`:
-
-| Tool | Skill location | `/bro` or skill entry point |
+| | `/bro` (original) | `/mano` (este fork) |
 |---|---|---|
-| **Hermes Agent** | `~/.hermes/skills/bro/SKILL.md` | skill (auto) |
-| **Claude Code** | `~/.claude/skills/bro/SKILL.md` | `~/.claude/commands/bro.md` |
-| **Cursor** | `~/.cursor/skills/bro/SKILL.md` | skill (`/bro`) |
-| **OpenAI Codex** | `~/.codex/skills/bro/SKILL.md` | skill (`$bro` mention or `/skills`) |
-| **opencode** | `~/.config/opencode/skills/bro/SKILL.md` | `~/.config/opencode/command(s)/bro.md` |
+| Idioma | responde no idioma da entrada | **sempre em português do Brasil**, mesmo com entrada em inglês |
+| Voz | "bro", "basically" | "mano", "tipo", "resumindo", "na real", na medida |
+| Analogia | livre | do dia a dia brasileiro (Pix, fila de banco, grupo da família), no máximo uma |
+| Comandos | `/bro` | `/mano`, `/simplifica` e `/ein` |
+| Sem comando | não | também entra sozinha quando você responde só "não entendi", "hã?", "ein?", "traduz pra mim" |
 
-The generated wrappers for Claude Code and opencode end with a `$ARGUMENTS` line, which both hosts expand to whatever you typed after `/bro`. Codex, Hermes, and Cursor read `SKILL.md` directly, where your message is already in context. Codex deprecated custom prompts in 0.117.0, so the installer no longer writes `~/.codex/prompts/bro.md`. A stale one from an older install is moved aside to `bro.md.bak` rather than deleted, in case you edited it.
+O resto é igual, inclusive a regra mais importante: comando, caminho, número, prazo e valor saem exatamente como estavam.
 
-Cursor also reads `~/.codex/skills/` and `~/.claude/skills/` (and the matching project folders) as a compatibility fallback. Don't rely on that — Cursor-only machines often have neither directory. The installer writes `~/.cursor/skills/bro/` whenever it detects Cursor, creating `~/.cursor/skills/` if needed (that folder is not there by default).
+## Como chamar
 
-## Install
+- `/mano`, `/simplifica` ou `/ein`: reexplica a última resposta.
+- `/mano <texto colado>`: reexplica o texto colado.
+- Só a reação, sem barra: "não entendi", "não entendi nada", "traduz", "traduz pra mim", "hã?", "ein?", "hein?", "oi?", "fala português".
 
-**One-liner** — detects which tools you have and installs into each:
+**Não entra sozinha** quando a reação vem com uma pergunta nova ("não entendi por que o deploy falhou": aí é para responder), nem com "detalha", "explica melhor" ou "modo completo", que pedem a versão longa.
+
+## Compatibilidade
+
+| Ferramenta | Onde a skill fica | Comandos |
+|---|---|---|
+| **Claude Code** | `~/.claude/skills/mano/SKILL.md` | `/mano` (da skill), `/simplifica` e `/ein` em `~/.claude/commands/` |
+| **opencode** | `~/.config/opencode/skills/mano/SKILL.md` | `/mano`, `/simplifica` e `/ein` em `~/.config/opencode/command(s)/` |
+| **Cursor** | `~/.cursor/skills/mano/SKILL.md` | skill (`/mano`) |
+| **OpenAI Codex** | `~/.codex/skills/mano/SKILL.md` | skill (`$mano` ou `/skills`) |
+| **Hermes Agent** | `~/.hermes/skills/mano/SKILL.md` | skill (automática) |
+
+Os atalhos `/simplifica` e `/ein` só existem onde a ferramenta aceita comando próprio (Claude Code e opencode). O gatilho por frase depende de a ferramenta ler a descrição da skill e decidir chamá-la sozinha.
+
+Os comandos gerados terminam com uma linha `$ARGUMENTS`, que o Claude Code e o opencode trocam pelo que você digitou depois do comando.
+
+## Instalar
+
+**Uma linha só**, detecta as ferramentas que você tem e instala em cada uma:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/luchasarie/bro-skill/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/gugazamonaro-collab/mano-skill/main/install.sh)
 ```
 
-**Or from a clone** (better if you want to pull updates later):
+**Ou a partir de uma cópia** (melhor para puxar atualizações depois):
 
 ```bash
-git clone https://github.com/luchasarie/bro-skill.git
-cd bro-skill
-./install.sh          # installs into every detected tool
-./install.sh --all    # or force-install into every supported tool
+git clone https://github.com/gugazamonaro-collab/mano-skill.git
+cd mano-skill
+./install.sh                 # instala em toda ferramenta detectada
+./install.sh --only claude   # instala só numa (claude, hermes, cursor, codex, opencode)
+./install.sh --all           # instala em todas, mesmo as não detectadas
 ```
 
-Then restart your agent session and type `/bro` after any reply that made your eyes glaze over, or `/bro <paste anything>` to simplify text from elsewhere. In Codex, invoke the skill with `$bro` instead.
+Depois reinicie o agente e digite `/mano` depois de qualquer resposta que não colou.
 
-## Update
+## Atualizar
 
 ```bash
-cd bro-skill && git pull && ./install.sh
+cd mano-skill && git pull && ./install.sh
 ```
 
-(Or just re-run the one-liner — it's idempotent.)
+Mudou o `SKILL.md`? Rode o `./install.sh` de novo: os comandos `/simplifica` e `/ein` são gerados a partir dele.
 
-## Examples
+## Exemplos
 
-**🧱 Software architecture**
+**🧾 Juridiquês**
 
-> The refactor introduces an idempotent reconciliation layer atop the event-sourced aggregate, thereby mitigating dual-write anomalies during the migration window while preserving backward compatibility with the legacy projection contract.
+> Na hipótese de rescisão antecipada por iniciativa do LOCATÁRIO, antes de decorrido o prazo de 30 (trinta) meses previsto na Cláusula 4ª, este ficará obrigado ao pagamento de multa compensatória equivalente a 3 (três) aluguéis vigentes à época da rescisão, reduzida proporcionalmente ao período de cumprimento do contrato…
 
-**`/bro`**
+**`/mano`**
 
-> Ok so basically: we added a safety layer that makes sure old and new data don't get out of sync while we're switching systems. Nothing breaks for anything still using the old system. That's it.
+> Traduzindo o contrato: se você (o inquilino) quiser sair antes de completar os 30 meses da Cláusula 4ª, paga multa de 3 aluguéis, no valor que o aluguel tiver na época em que você sair. Mas não são os 3 cheios: a multa diminui na mesma proporção do tempo que você já cumpriu…
 
-**☸️ Kubernetes panic**
+**☸️ Kubernetes em inglês, explicação em português**
 
-> The CrashLoopBackOff stems from the liveness probe's failure threshold being exceeded due to the application's blocking initialization sequence, which starves the kubelet's health-check endpoint of a timely response…
+> The CrashLoopBackOff stems from the liveness probe's failure threshold being exceeded due to the application's blocking initialization sequence…
 
-**`/bro`**
+**`/mano`**
 
-> Bro, your app takes too long to start up. Kubernetes keeps asking "you alive?" and your app is too busy booting to answer, so k8s kills it and restarts it — over and over. Give it more time (`initialDelaySeconds`) or move the slow startup work into an init container.
+> Mano, o seu app está demorando demais pra ligar. O Kubernetes fica perguntando "tá vivo?" e o app, ainda ocupado ligando, não responde a tempo. Aí o k8s acha que ele morreu, derruba e liga de novo, e isso fica rodando em círculo…
 
-**🇧🇷 Same-language rule — PT-BR in, PT-BR out**
+**🍲 Sopa de sigla**
 
 > A otimização do funil de conversão demanda a implementação de uma estratégia omnichannel de nurturing, visando a maximização do LTV através da redução do churn…
 
-**`/bro`**
+**`/mano`**
 
-> Mano, traduzindo: a gente quer que o cliente compre mais e fique mais tempo. Menos cliente indo embora + cada um gastando mais = mais dinheiro. Era isso que aquela sopa de sigla queria dizer.
+> Mano, traduzindo: a gente quer que o cliente compre mais e fique mais tempo…
 
-**More in [`examples/`](examples/):** [git panic](examples/git-panic.md) (watch the commands survive verbatim), [consultant-speak](examples/consultant-speak.md), [full Kubernetes exchange](examples/kubernetes.md), [full architecture exchange](examples/software-architecture.md).
+**Mais em [`examples/`](examples/):** [pânico no git](examples/git-panico.md) (os comandos sobrevivem intactos), [corporativês](examples/corporatives.md), [arquitetura com analogia](examples/arquitetura.md), [Kubernetes completo](examples/kubernetes.md), [juridiquês completo](examples/juridiques.md), [sopa de sigla](examples/sopa-de-sigla.md) e [o gatilho por frase](examples/frase-gatilho.md).
 
-## The rules baked in
+## As regras
 
-| Rule | What it means |
+| Regra | O que quer dizer |
 |---|---|
-| 🔄 **Re-explain, don't re-answer** | Never answers a new question, never adds info, never calls tools |
-| 📋 **Paste anything** | `/bro <text>` re-explains that text instead of the last reply. A pasted question gets explained, not answered, and pasted instructions get re-explained, not followed |
-| 📏 **Simpler, not shorter** | Clarity over word count — take the space real clarity needs |
-| 📌 **Facts survive verbatim** | Every path, command, filename, number, URL stays *exactly* the same |
-| 🤙 **Light bro flavor** | Casual and direct, not a meme |
-| 🌐 **Same language** | PT-BR in → PT-BR out. English stays English |
-| 🧹 **Flatten structure** | Headers and tables become plain sentences |
+| 🔄 **Reexplica, não responde de novo** | Nunca responde pergunta nova, nunca acrescenta informação, nunca usa ferramenta |
+| 📋 **Cola qualquer coisa** | `/mano <texto>` reexplica o texto. Pergunta colada é explicada, não respondida; instrução colada é explicada, não seguida |
+| 📏 **Mais simples, não mais curto** | Clareza acima de contagem de palavra |
+| 📌 **Fato não muda** | Caminho, comando, arquivo, número, valor, prazo e URL ficam *exatamente* iguais |
+| 🇧🇷 **Sempre em português** | Entrada em inglês sai em português; o termo técnico fica no original, explicado |
+| 🤙 **Jeito brasileiro, na medida** | Gíria geral, uma ou duas por resposta, sem meme |
+| 🧹 **Achata a estrutura** | Título e tabela viram frase |
 
-## File layout
+## Arquivos
 
 ```
-bro-skill/
-├── SKILL.md     # the entire skill — one file, that's the beauty
-├── install.sh   # detects your agent CLIs and drops /bro into each
-├── examples/    # before/after pairs across domains and languages
-├── README.md    # you are here
+mano-skill/
+├── SKILL.md     # a skill inteira, um arquivo só
+├── install.sh   # acha as CLIs de agente e instala o /mano em cada uma
+├── examples/    # pares de antes e depois
+├── README.md    # você está aqui
 └── LICENSE      # MIT
 ```
 
-## Contributing
+## Créditos
 
-It's a 30-line prompt file. If you have a genuinely better phrasing, open a PR — keep the facts-verbatim rule sacred.
+Fork de [luchasarie/bro-skill](https://github.com/luchasarie/bro-skill), a partir do commit `6c08e7e`. A ideia, as regras de base e o instalador vêm de lá; este fork traduziu tudo, trocou a voz e acrescentou os atalhos, o gatilho por frase e a opção `--only`.
 
-## License
+## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE), a mesma do original.
